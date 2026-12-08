@@ -132,6 +132,29 @@
   .soon{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:12px; font-size:1.05rem; font-weight:600; color:var(--fg); z-index:2}
   .soon svg{width:44px; height:44px; fill:none; stroke:var(--fg); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; padding:8px; box-sizing:content-box; border:1px solid rgba(255,255,255,.2); border-radius:50%; background:rgba(9,9,11,.7)}
   .soon span{padding:.35em .9em; border:1px solid rgba(255,77,46,.55); border-radius:999px; background:rgba(9,9,11,.75); color:var(--fg)}
+  /* live product */
+  .live{position:relative; overflow:hidden; display:grid; grid-template-columns:1.02fr .98fr; align-items:center; gap:clamp(28px,5vw,64px); padding:clamp(26px,4.4vw,56px); border:1px solid rgba(255,77,46,.4); border-radius:28px; background:radial-gradient(620px circle at 100% 0%, rgba(255,77,46,.16), transparent 62%), var(--surface); margin-bottom:clamp(56px,9vh,96px)}
+  .badge{display:inline-flex; align-items:center; gap:9px; font-size:.8rem; font-weight:600; letter-spacing:.02em; padding:.42em 1em; border:1px solid rgba(61,220,132,.4); border-radius:999px; color:#7be9ab; background:rgba(61,220,132,.08)}
+  .badge i{width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 0 rgba(61,220,132,.7); animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)} 100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+  .live h3{margin-top:20px; font-size:clamp(2.2rem,5vw,3.8rem); letter-spacing:-.045em; line-height:1}
+  .live h3 em{font-style:normal; color:var(--accent)}
+  .live .lead{margin-top:16px; color:var(--dim); max-width:42ch; font-size:1.05rem}
+  .perks{display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 30px; list-style:none}
+  .perks li{font-size:.84rem; padding:.4em .95em; border:1px solid var(--line); border-radius:999px; color:var(--fg); background:rgba(255,255,255,.03)}
+  .live .btn{font-size:1rem; padding:.95em 1.7em}
+  .mail{position:relative; background:#fff; color:#17171a; border-radius:20px; padding:18px; box-shadow:0 30px 70px -20px rgba(0,0,0,.7); transform:rotate(1.6deg); transition:transform .4s}
+  .live:hover .mail{transform:rotate(0deg) translateY(-4px)}
+  .mail .top{display:flex; align-items:center; gap:10px; padding-bottom:12px; border-bottom:1px solid #eee}
+  .mail .av{width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; display:grid; place-items:center; font-size:.85rem}
+  .mail .top b{display:block; font-size:.88rem} .mail .top small{color:#777; font-size:.74rem}
+  .mail h4{font-size:1.05rem; letter-spacing:-.02em; margin:14px 0 10px}
+  .mj{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; margin-bottom:8px; border:1px solid #ececec; border-radius:14px}
+  .mj b{display:block; font-size:.9rem; letter-spacing:-.01em} .mj small{color:#777; font-size:.76rem}
+  .mj span{flex:none; background:var(--accent); color:#fff; font-size:.74rem; font-weight:700; padding:.5em .95em; border-radius:999px}
+  .mail .foot{margin-top:6px; text-align:center; font-size:.74rem; color:#888}
+  .soonhead{margin-bottom:clamp(28px,5vh,52px)}
+  @media (max-width:860px){ .live{grid-template-columns:1fr} .mail{transform:none} }
   @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:760px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
   .chip::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent)}
@@ -248,8 +271,30 @@
   <section class="sec" id="products" aria-labelledby="h-products">
     <div class="wrap">
       <div class="sh">
-        <p class="kick">Products</p>
-        <h2 id="h-products">What we’re building right now</h2>
+        <p class="kick">Live now</p>
+        <h2 id="h-products">Out of the lab, into the wild</h2>
+      </div>
+      <article class="live">
+        <div>
+          <span class="badge"><i></i>Live</span>
+          <h3>Job<em>ping</em></h3>
+          <p class="lead">Tell it the jobs you want. Fresh listings that actually match land in your inbox every morning, so you stop refreshing job boards.</p>
+          <ul class="perks"><li>📬 Every day, 9 AM</li><li>🎯 Matched to you</li><li>🆓 Free</li></ul>
+          <a class="btn pri" href="https://jobping.yprojects.in" target="_blank" rel="noopener">Open Jobping <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="mail" aria-hidden="true">
+          <div class="top"><span class="av">J</span><div><b>JobPing</b><small>Today, 9:00 AM</small></div></div>
+          <h4>5 new jobs picked for you</h4>
+          <div class="mj"><div><b>Product Manager</b><small>Acme Pay · Bangalore</small></div><span>View &amp; apply</span></div>
+          <div class="mj"><div><b>Senior Product Manager</b><small>Orbit Foods · Remote</small></div><span>View &amp; apply</span></div>
+          <div class="mj"><div><b>Growth Product Manager</b><small>Zenmoney · Bangalore</small></div><span>View &amp; apply</span></div>
+          <p class="foot">+ 2 more in your email</p>
+        </div>
+      </article>
+
+      <div class="sh soonhead" id="soon">
+        <p class="kick">Coming soon</p>
+        <h2>What we’re building next</h2>
       </div>
       <div class="gridwrap">
       <div class="grid">
@@ -260,10 +305,6 @@
         <article class="card locked">
           <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="30" height="40" rx="3"/><path d="M15 20h16M15 28h16M15 36h9"/><rect class="a" x="26" y="24" width="30" height="30" rx="3"/><path class="a" d="M26 32h30"/></svg>
           <div><h3>Resume to Portfolio</h3><p>Drop in a resume. Get a live portfolio page, ready for recruiters.</p></div>
-        </article>
-        <article class="card locked">
-          <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="18" width="42" height="32" rx="4"/><path d="M6 24l21 15 21-15"/><circle class="f" cx="50" cy="16" r="6"/><path class="a" d="M42 8a14 14 0 0 1 16 0M38 4a20 20 0 0 1 24 0" opacity=".8"/></svg>
-          <div><h3>Jobping</h3><p>Tell it the jobs you want. Fresh listings land in your inbox every day.</p></div>
         </article>
         <article class="card locked">
           <svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20"/><path class="a" d="M32 36V24M32 36l8 5"/><path d="M12 12l8-4M52 12l-8-4M16 56l-4 4M48 56l4 4"/></svg>
