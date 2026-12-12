@@ -163,13 +163,15 @@
   .live.jp .btn.pri{background:#4338ca; color:#fff} .live.jp .btn.pri:hover{background:#372db0}
   .live.jp .mail{background:#fff; border:1px solid #e7e4de; box-shadow:0 1px 2px rgba(20,22,31,.05), 0 18px 40px rgba(20,22,31,.12)}
   .live.jp .mail .av{background:#4338ca} .live.jp .mj{border-color:#e7e4de} .live.jp .mj span{background:#4338ca}
-  /* sample project row */
-  .sample{display:flex; align-items:center; gap:16px; margin:-28px 0 clamp(48px,8vh,80px); padding:16px 20px; border:1px solid var(--line); border-radius:18px; background:var(--surface); transition:border-color .25s, transform .25s}
-  .sample:hover{border-color:rgba(255,77,46,.45); transform:translateY(-2px)}
-  .sample .sico{flex:none; width:44px; height:44px; display:grid; place-items:center; font-size:1.4rem; border-radius:12px; background:rgba(255,255,255,.06)}
-  .sample .stx{flex:1; min-width:0} .sample small{display:block; color:var(--accent); font-size:.74rem; font-weight:600}
-  .sample b{display:block; font-size:1.02rem; letter-spacing:-.02em} .sample em{display:block; margin-top:2px; font-style:normal; color:var(--dim); font-size:.86rem}
-  .sample .sgo{flex:none; color:var(--dim); font-size:1.2rem} .sample:hover .sgo{color:var(--accent)}
+  /* sample project row: tinted in the YouGirl palette so it reads as its own thing */
+  .sample{display:flex; align-items:center; gap:16px; margin:-28px 0 clamp(48px,8vh,80px); padding:14px 18px; border:1px solid #ead9d2; border-radius:18px; background:linear-gradient(100deg,#faf3ee 0%,#f3dfd9 55%,#dfe8d8 100%); color:#3b1d36; transition:transform .25s, box-shadow .25s; box-shadow:0 14px 40px -22px rgba(224,160,150,.6)}
+  .sample:hover{transform:translateY(-2px); box-shadow:0 18px 44px -20px rgba(224,160,150,.9)}
+  .sample .sico{flex:none; position:relative; width:46px; height:46px; border-radius:12px; background:#fff; border:1px solid #ead9d2}
+  .sample .sico i{position:absolute; bottom:9px; border-radius:4px; background:#5b2a4e} .sample .sico i:first-child{left:11px; width:10px; height:22px} .sample .sico i:last-child{right:10px; width:13px; height:14px; background:#8aa684}
+  .sample .stx{flex:1; min-width:0} .sample small{display:block; color:#8a3d63; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase}
+  .sample b{display:block; font-size:1.02rem; letter-spacing:-.02em; color:#3b1d36} .sample em{display:block; margin-top:2px; font-style:normal; color:#6f5566; font-size:.84rem}
+  .sample .sgo{flex:none; padding:.55em 1.05em; border-radius:999px; background:#5b2a4e; color:#fff; font-size:.82rem; font-weight:600}
+  .sample:hover .sgo{background:#7a3a68}
   @media (max-width:760px){
     .grid{gap:8px}
     .card,.card.big{min-height:0; padding:12px 14px; gap:0; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; border-radius:14px}
@@ -178,6 +180,7 @@
     .card.locked > .ic, .card.locked > div:not(.soon){opacity:.55; filter:none}
     .soon{display:none}
     .soonhead{margin-bottom:18px}
+    .sample{padding:12px 14px; gap:12px} .sample em{display:none} .sample .sgo{padding:.5em .8em}
   }
   @media (max-width:860px){ .live{grid-template-columns:1fr} .mail{transform:none} }
   @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -318,9 +321,9 @@
       </article>
 
       <a class="sample" href="https://yougirl.yprojects.in" target="_blank" rel="noopener">
-        <span class="sico" aria-hidden="true">🧴</span>
-        <span class="stx"><small>Sample project</small><b>Skincare D2C Brand Website</b><em>Shop, skin quiz, smart checkout and OTP login. Try it like a customer.</em></span>
-        <span class="sgo" aria-hidden="true">↗</span>
+        <span class="sico" aria-hidden="true"><i></i><i></i></span>
+        <span class="stx"><small>Sample project</small><b>Skincare D2C Brand Website</b><em>Shop, skin quiz, smart checkout, OTP login</em></span>
+        <span class="sgo">Open sample <span aria-hidden="true">↗</span></span>
       </a>
 
       <div class="sh soonhead" id="soon">
