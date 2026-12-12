@@ -154,6 +154,31 @@
   .mj span{flex:none; background:var(--accent); color:#fff; font-size:.74rem; font-weight:700; padding:.5em .95em; border-radius:999px}
   .mail .foot{margin-top:6px; text-align:center; font-size:.74rem; color:#888}
   .soonhead{margin-bottom:clamp(28px,5vh,52px)}
+  /* Jobping card in Jobping's own look: warm paper, indigo */
+  .live.jp{background:#fbfaf8; color:#14161f; border:1px solid #e7e4de; box-shadow:0 30px 80px -30px rgba(67,56,202,.45)}
+  .live.jp .badge{color:#0f7b5c; background:#dcf5ec; border-color:rgba(15,123,92,.3)} .live.jp .badge i{background:#0f7b5c}
+  .live.jp h3{color:#14161f} .live.jp h3 em{color:#4338ca}
+  .live.jp .lead{color:#55586a}
+  .live.jp .perks li{background:#eceafe; color:#4338ca; border-color:transparent; font-weight:500}
+  .live.jp .btn.pri{background:#4338ca; color:#fff} .live.jp .btn.pri:hover{background:#372db0}
+  .live.jp .mail{background:#fff; border:1px solid #e7e4de; box-shadow:0 1px 2px rgba(20,22,31,.05), 0 18px 40px rgba(20,22,31,.12)}
+  .live.jp .mail .av{background:#4338ca} .live.jp .mj{border-color:#e7e4de} .live.jp .mj span{background:#4338ca}
+  /* sample project row */
+  .sample{display:flex; align-items:center; gap:16px; margin:-28px 0 clamp(48px,8vh,80px); padding:16px 20px; border:1px solid var(--line); border-radius:18px; background:var(--surface); transition:border-color .25s, transform .25s}
+  .sample:hover{border-color:rgba(255,77,46,.45); transform:translateY(-2px)}
+  .sample .sico{flex:none; width:44px; height:44px; display:grid; place-items:center; font-size:1.4rem; border-radius:12px; background:rgba(255,255,255,.06)}
+  .sample .stx{flex:1; min-width:0} .sample small{display:block; color:var(--accent); font-size:.74rem; font-weight:600}
+  .sample b{display:block; font-size:1.02rem; letter-spacing:-.02em} .sample em{display:block; margin-top:2px; font-style:normal; color:var(--dim); font-size:.86rem}
+  .sample .sgo{flex:none; color:var(--dim); font-size:1.2rem} .sample:hover .sgo{color:var(--accent)}
+  @media (max-width:760px){
+    .grid{gap:8px}
+    .card,.card.big{min-height:0; padding:12px 14px; gap:0; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; border-radius:14px}
+    .card .ic,.big .ic{width:26px; height:26px; flex:none}
+    .card h3{font-size:.86rem; line-height:1.2} .card p{display:none}
+    .card.locked > .ic, .card.locked > div:not(.soon){opacity:.55; filter:none}
+    .soon{display:none}
+    .soonhead{margin-bottom:18px}
+  }
   @media (max-width:860px){ .live{grid-template-columns:1fr} .mail{transform:none} }
   @media (max-width:1000px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
   @media (max-width:760px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -272,9 +297,9 @@
     <div class="wrap">
       <div class="sh">
         <p class="kick">Live now</p>
-        <h2 id="h-products">Out of the lab, into the wild</h2>
+        <h2 id="h-products">What we’ve shipped</h2>
       </div>
-      <article class="live">
+      <article class="live jp">
         <div>
           <span class="badge"><i></i>Live</span>
           <h3>Job<em>ping</em></h3>
@@ -291,6 +316,12 @@
           <p class="foot">+ 2 more in your email</p>
         </div>
       </article>
+
+      <a class="sample" href="https://yougirl.yprojects.in" target="_blank" rel="noopener">
+        <span class="sico" aria-hidden="true">🧴</span>
+        <span class="stx"><small>Sample project</small><b>Skincare D2C Brand Website</b><em>Shop, skin quiz, smart checkout and OTP login. Try it like a customer.</em></span>
+        <span class="sgo" aria-hidden="true">↗</span>
+      </a>
 
       <div class="sh soonhead" id="soon">
         <p class="kick">Coming soon</p>
